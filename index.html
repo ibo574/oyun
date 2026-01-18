@@ -1,0 +1,47 @@
+data:text/html,
+<!DOCTYPE html>
+<html>
+<head>
+<meta name=viewport content="width=device-width,initial-scale=1.0,user-scalable=no">
+<title>Dokunmatik Oyun</title>
+<style>
+body{margin:0;background:#111;color:white;text-align:center;font-family:Arial}
+canvas{background:#222;display:block;margin:10px auto;border:2px solid white}
+</style>
+</head>
+<body>
+<h3>🎮 Parmağınla sürükle</h3>
+<canvas id=c width=360 height=360></canvas>
+<p id=i></p>
+<script>
+let c=document.getElementById("c"),x=c.getContext("2d");
+let p={x:180,y:180,r:15},g={x:50,y:50,r:10},b={x:300,y:300,r:12,s:2};
+let s=0,h=100;
+c.addEventListener("touchmove",e=>{
+e.preventDefault();
+let r=c.getBoundingClientRect(),t=e.touches[0];
+p.x=t.clientX-r.left;p.y=t.clientY-r.top;
+},{passive:false});
+function d(){
+x.clearRect(0,0,360,360);
+x.fillStyle="deepskyblue";x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();
+x.fillStyle="lime";x.beginPath();x.arc(g.x,g.y,g.r,0,7);x.fill();
+x.fillStyle="red";x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.fill();
+}
+function col(a,b){
+let dx=a.x-b.x,dy=a.y-b.y;
+return Math.sqrt(dx*dx+dy*dy)<a.r+b.r;
+}
+function u(){
+if(b.x<p.x)b.x+=b.s;if(b.x>p.x)b.x-=b.s;
+if(b.y<p.y)b.y+=b.s;if(b.y>p.y)b.y-=b.s;
+if(col(p,g)){s++;g.x=Math.random()*330+15;g.y=Math.random()*330+15;}
+if(col(p,b))h--;
+document.getElementById("i").innerText="Skor: "+s+" | Can: "+h;
+if(h<=0){alert("Oyun bitti! Skor: "+s);location.reload();}
+d();requestAnimationFrame(u);
+}
+u();
+</script>
+</body>
+</html>
